@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La série</title>
+    <link rel="stylesheet" href="../css/Anime.css">
+    <link rel="icon" href="../Images/Icon_legu_html (1).jpg" class="icon">
+</head>
+
+<body class="body3">
+
+   <div id="opa"></div>
+
+    <header class="background_img"> 
+        <h1 class="T1">MADE IN ABYSS</h1><br>
+        <hr>
+        <img src="../Images/image_header.jpg" alt="image_header" class="img1" ><br>
+        <h1 class="T2">Menu</h1><br>
+        <div>
+            <a href="/html/Accueil.html">Accueil</a> &nbsp
+            <a href="/html/histoiregeneral.html">Histoires</a> &nbsp
+            <a href="/html/La Serie.html">Série</a> &nbsp
+            <a href="/html/Personnages.html">Personnages</a> &nbsp
+        </div>
+    </header> 
+
+    <h1>&#127916;SAISON</h1>
+    <hr>
+    <h2 class="text-center">La série Made in abyss contient 2 Saisons.</h2><br>
+    
+    <hr>
+    
+    <h2 class="text-center">Liste des Épisodes</h2>
+
+    <div class="filter-container">
+        <label for="filterEpisodes">Filtrer par saison : </label>
+        <select id="filterEpisodes" onchange="filtrerEpisodes()">
+            <option value="tout">Tout voir</option>
+            <option value="saison1">Saison 1 (2017)</option>
+            <option value="saison2">Saison 2 (2022)</option>
+        </select>
+    </div>
+
+    <ul id="listeEpisodes">
+        <li class="episode saison1">
+            📺 <strong>S1 Ep 01 :</strong> La Cité de la Grande Fosse
+        </li>
+        <li class="episode saison1">
+            📺 <strong>S1 Ep 02 :</strong> Résurrection
+        </li>
+        <li class="episode saison1">
+            📺 <strong>S1 Ep 13 :</strong> Les Challengers (Final)
+        </li>
+
+        <li class="episode saison2">
+            ☀️ <strong>S2 Ep 01 :</strong> La boussole pointant vers l'obscurité
+        </li>
+        <li class="episode saison2">
+            ☀️ <strong>S2 Ep 02 :</strong> La Capitale du non-retour
+        </li>
+        <li class="episode saison2">
+            ☀️ <strong>S2 Ep 12 :</strong> L'Or (Final)
+        </li>
+    </ul>
+
+    <hr>
+    
+    <h2 class="text-center">Personnages</h2>
+
+    <div class="tab">
+      <button class="tablinks active" onclick="ouvrirOnglet(event, 'Riko')">Riko</button>
+      <button class="tablinks" onclick="ouvrirOnglet(event, 'Legu')">Legu</button>
+      <button class="tablinks" onclick="ouvrirOnglet(event, 'Nanachi')">Nanachi</button>
+    </div>
+
+    <div id="Riko" class="tabcontent" style="display: block;">
+      <h3>Riko</h3>
+      <div class="tab-details">
+         <img src="../Images/Anime_Riko_Square.png" alt="Riko">
+         <p>Jeune orpheline vive et curieuse, fille de Lyza.</p>
+         <ul>
+             <li>Rang : Sifflet Rouge</li>
+             <li>Origine : Ville d’Orth</li>
+         </ul>
+      </div>
+    </div>
+
+    <div id="Legu" class="tabcontent" style="display: none;">
+      <h3>Legu</h3>
+      <div class="tab-details">
+          <img src="../Images/Anime_Reg_Square.webp" alt="Legu">
+          <p>Garçon robot amnésique avec des bras extensibles.</p>
+          <ul>
+              <li>Rang : Inconnu</li>
+              <li>Origine : Fond de l'Abysse</li>
+          </ul>
+      </div>
+    </div>
+
+    <div id="Nanachi" class="tabcontent" style="display: none;">
+      <h3>Nanachi</h3>
+      <div class="tab-details">
+          <img src="../Images/Nanachi_Anime_square.webp" alt="Nanachi">
+          <p>Être mi-humain mi-animal, survivant de la 6ème couche.</p>
+          <ul>
+              <li>Espèce : Narehate</li>
+              <li>Particularité : Connaissances médicales</li>
+          </ul>
+      </div>
+    </div>
+
+    <footer>
+      <img src="../Images/372-3729109_made-in-abyss-logo-clipart.png" alt="footer" class="imgPied">
+      <p> © CAMARA Omar - Made in Abyss</p>
+      <div class="footer-arrows">
+        <a href="/html/histoiregeneral.html" class="arrow left">←</a>
+        <a href="/html/Personnages.html" class="arrow right">→</a>
+      </div>
+    </footer>
+    <a href="#foot" class="down">↓</a>
+
+    <script>
+        console.log("Le script est chargé !");
+
+        // --- 1. FONCTION ONGLETS ---
+        function ouvrirOnglet(evt, nomPerso) {
+            console.log("Clic sur l'onglet : " + nomPerso);
+            
+            var tabcontent = document.getElementsByClassName("tabcontent");
+            for (var i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+          
+            var tablinks = document.getElementsByClassName("tablinks");
+            for (var i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+      
+            var target = document.getElementById(nomPerso);
+            if (target) {
+                target.style.display = "block";
+                evt.currentTarget.classList.add("active");
+            } else {
+                console.error("Erreur : Impossible de trouver l'élément avec l'ID " + nomPerso);
+            }
+        }
+
+        // --- 2. FONCTION FILTRAGE ---
+        function filtrerEpisodes() {
+            var choix = document.getElementById("filterEpisodes").value;
+            console.log("Filtre choisi : " + choix);
+            
+            var episodes = document.getElementsByClassName("episode");
+
+            for (var i = 0; i < episodes.length; i++) {
+                if (choix === "tout") {
+                    episodes[i].style.display = "block";
+                } else {
+                    if (episodes[i].classList.contains(choix)) {
+                        episodes[i].style.display = "block";
+                    } else {
+                        episodes[i].style.display = "none";
+                    }
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

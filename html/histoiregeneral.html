@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/Anime.css">
+    <title>Histoires générale</title>
+    <link rel="icon" href="../Images/Icon_legu_html (1).jpg" class="icon">
+    <script src="../js/carrousel.js" defer></script>
+</head>
+<body class="body3">
+   
+   <div id="opa"></div>
+
+    <header class="background_img"> 
+        <h1 class="T1">MADE IN ABYSS</h1><br>
+        <hr>
+        <img src="../Images/image_header.jpg" alt="image_header" class="img1" ><br>
+        <h1 class="T2">Menu</h1><br>
+        <div>
+            <a href="/html/Accueil.html">Accueil</a> &nbsp 
+            <a href="/html/histoiregeneral.html">Histoires</a> &nbsp
+            <a href="/html/La Serie.html">Série</a> &nbsp
+            <a href="/html/Personnages.html">Personnages</a> &nbsp
+        </div>
+    </header> 
+    
+    <hr>
+    <h1>Histoires générale</h1>
+    <hr>
+    
+    <h3>&#x1F30D;Univers</h3>
+    <p>L’histoire se déroule dans un monde où existe un immense gouffre mystérieux appelé l’Abysse...</p>
+    <p>Des explorateurs appelés “Cave Raiders” descendent dans l’Abysse...</p>
+    <br>
+    <ul>
+        <li>Les créatures deviennent monstrueuses,</li>
+        <li>Les environnements deviennent hostiles,</li>
+        <li>Et surtout, la “malédiction de l’Abysse”...</li>
+    </ul>
+
+    <hr>
+
+    <h2>Voici l'introduction de la saison 1</h2>
+    <video src="../video/Made in Abyss - Opening v1 【Deep in Abyss】 4K  UHD Creditless  CC.mp4" controls class="video1"></video>
+    
+    <hr>
+
+    <h2 style="text-align: center; color: white;">Aperçu de l'univers</h2>
+
+    <div class="carousel-container" style="text-align: center; margin: 20px auto; max-width: 600px;">
+        <h3 id="carousel-name" style="color: bisque; font-family: 'Griffy', cursive; font-size: 40px;">Riko</h3>
+        
+        <div style="border: 5px solid bisque; border-radius: 15px; overflow: hidden; display: inline-block;">
+            <img src="../Images/Anime_Riko_Square.png" id="carousel-img" style="width: 400px; height: 400px; object-fit: cover;" alt="Personnage">
+        </div>
+
+        <div style="margin-top: 15px;">
+            <button id="prevBtn" style="padding: 10px 20px; cursor: pointer; background: bisque; border-radius: 5px; border: none; font-weight: bold; font-size: 18px;">← Précédent</button>
+            <button id="nextBtn" style="padding: 10px 20px; cursor: pointer; background: bisque; border-radius: 5px; border: none; font-weight: bold; font-size: 18px;">Suivant →</button>
+        </div>
+    </div>
+
+    <footer>
+      <img src="../Images/372-3729109_made-in-abyss-logo-clipart.png" alt="footer" class="imgPied">
+      <p> © CAMARA Omar - Made in Abyss</p>
+      <div class="footer-arrows">
+        <a href="/html/Accueil.html" class="arrow left">←</a>
+        <a href="/html/La Serie.html" class="arrow right">→</a>
+      </div>
+    </footer>
+
+    <a href="#foot" class="down">↓</a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            console.log("Le script est chargé !");
+
+            // Tableau des images
+            const slides = [
+                { nom: "Riko", image: "../Images/Anime_Riko_Square.png" },
+                { nom: "Zoro", image: "../Images/Zoro_perdu.webp" },
+                { nom: "Legu", image: "../Images/Anime_Reg_Square.webp" }
+            ];
+
+            let indexActuel = 0;
+
+            const imageAffichée = document.getElementById("carousel-img");
+            const nomAffiché = document.getElementById("carousel-name");
+            const boutonPrecedent = document.getElementById("prevBtn");
+            const boutonSuivant = document.getElementById("nextBtn");
+
+            function actualiserCarousel() {
+                imageAffichée.src = slides[indexActuel].image;
+                nomAffiché.innerText = slides[indexActuel].nom;
+                console.log("Nouvelle image : " + slides[indexActuel].nom);
+            }
+
+            if (boutonSuivant && boutonPrecedent) {
+                
+                boutonSuivant.addEventListener("click", function() {
+                    indexActuel++;
+                    if (indexActuel >= slides.length) {
+                        indexActuel = 0;
+                    }
+                    actualiserCarousel();
+                });
+
+                boutonPrecedent.addEventListener("click", function() {
+                    indexActuel--;
+                    if (indexActuel < 0) {
+                        indexActuel = slides.length - 1;
+                    }
+                    actualiserCarousel();
+                });
+
+            } else {
+                console.error("Erreur : Impossible de trouver les boutons Précédent ou Suivant");
+            }
+        });
+    </script>
+
+</body>
+</html>
