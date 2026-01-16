@@ -1,6 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Eater&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Griffy&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
 
+/* --- POUR TOUT --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.text-center {
+    text-align: center;
+    color: white;
+}
+
 #opa{
     width: 100vw;
     height: 100vh;
@@ -12,171 +22,77 @@
     z-index: -1;
 }
 
-/* Partie header */
-
-.icon{
-    border-radius: 10px;
-    width: 200;
-    height: 200;
-    object-fit: cover;
-}
-
-
-
-.body1{
+/* --- BACKGROUNDS --- */
+.body1, .body2, .body3 {
      background-image: url(../Images/thumb-1920-881694.jpg);
-     
      background-position: center center;
      background-repeat: no-repeat;
-     background-size:cover;
+     background-size: cover;
      background-attachment: fixed;
      min-height: 100vh;
-    }
+}
 
-
-.body1 p{
+.body1 p {
     text-shadow: 8px 5px 7px #00000099;
     text-align: center;
     font-size: 5em;
     color: aliceblue;
-
-
-    
 }
 
-.body2{
-     background-image: url(../Images/thumb-1920-881694.jpg);
+.body2 { color: black; }
+.body2 h1 { text-align: center; font-size: 50px; }
 
-     color: black;
-     background-position: center center;
-     background-repeat: no-repeat;
-     background-size:cover;
-     background-attachment: fixed;
-     min-height: 100vh;
-}
+.body3 { background-color: white; } /* Note: Background image is kept via the group selector above */
+.body3 h1 { color: white; text-align: center; font-size: 80px; }
+.body3 h2 { font-size: 60px; color: white; text-align: center; }
+.body3 h3 { color: white; font-size: 50px; }
+.body3 p { color: white; font-size: 50px; }
+.body3 ul { color: white; font-size: 60px; }
 
-.body2 h1{
-    text-align: center;
-    font-size: 50px;
-}
-
-
-
-
-
-.body3{
-     background-image: url(../Images/thumb-1920-881694.jpg);
-
-     background-color: white;
-     background-position: center center;
-     background-repeat: no-repeat;
-     background-size:cover;
-     background-attachment: fixed;
-     min-height: 100vh;
-}
-
-.body3 h1{
-    color: white;
-    text-align: center;
-    font-size: 80px;
-}
-
-.body3 h2{
-    font-size: 60px;
-    color: white;
-    text-align: center;
-}
-
-.body3 h3{
-    color: white;
-    font-size: 50px;
-
-
-}
-
-
-
-
-.body3 p{
-    color: white;
-    font-size: 50px;
-}
-
-.body3 ul{
-    color: white;
-    font-size: 60px;
-}
-
-.video1 {
-  display: block;
-  margin: 0 auto;   
-  width: 60%;       
-  height: auto;
-  
- }
-
-
-header{
-    
+/* --- HEADER --- */
+header {
     text-align: center;
     max-width: 100%;
-    background-color:bisque ;
+    background-color: bisque;
     margin: auto;
     padding: 15px;
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
     box-shadow: 5px 5px 15px; color: rgb(33, 33, 33);
     overflow: hidden;
-    
 }
 
-header .img1{ 
+header .img1 { 
     width: 15%;
     height: auto;
+    display: block;
+    margin: 0 auto;   
+    max-width: 220px;
 }
 
-header .T1{
+header .T1, header .T2 {
     text-shadow: 8px 5px 7px #211c139a;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    text-align: center;
-    font-size: 2rem;
-    color:rgb(0, 0, 0); 
-    margin-bottom: 10px;
-    float: center;
-   
-}
-
-header .T2{
-    text-shadow: 8px 5px 7px rgb(59, 48, 48);
     text-transform: uppercase;
     letter-spacing: 3px;
     text-align: center;
     font-size: 2rem;
     color: black; 
     margin-bottom: 10px;
-    float: center;
-    border-image-outset: 0;
 }
 
-
-
-header a{
-    
+header a {
     text-shadow: #4d0707ae;
     font-family: "Lora", sans-serif;
     font-size: 30px;
     color: black;
     border-width: 0 4px 8px 12px;
-
-    
 }
 
+/* --- FOOTER --- */
 footer {
   background-color: bisque;
   text-align: center;
   padding: 15px;
-  position: static;
   width: 100%;
   color: black;
   font-family: "Lora", serif;  
@@ -198,49 +114,223 @@ footer .imgPied {
   height: auto;
 }
 
-
-
-table{
-    font-family: "Lora", sans-serif;
-    background-color: bisque;
-    table-layout: fixed;
-    width: 100%;
-    border-collapse: collapse;
-    
+.footer-arrows {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 20px auto 0;
+  padding: 0 20px;
 }
 
-table img{
-  width: 400px;
-  height: 400px;
+.footer-arrows .arrow {
+  font-family: "Lora", serif;
+  font-size: 24px;
+  color: black;
+  background-color: bisque;
+  padding: 10px 18px;
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-arrows .arrow:hover {
+  background-color: #f0d4a4;
+  transform: translateY(-3px);
+}
+
+/* --- TABLEAU (PERSONNAGES) --- */
+caption {
+  color: white;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+table {
+  width: min(1100px, 95vw);
+  margin: 20px auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background-color: bisque;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  /* Remplace border="5" */
+  border: 5px solid bisque; 
+}
+
+td, th {
+  padding: 14px;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(0,0,0,0.12);
+  word-break: break-word;
+}
+
+/* Centrage des noms dans le tableau */
+tr:nth-child(2) td {
+  text-align: center;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  font-weight: 700;
+}
+
+table img {
+  width: 100%;
+  max-width: 260px;     
+  aspect-ratio: 1 / 1;  
   object-fit: cover;
-  display: block; 
+  border-radius: 14px;
+  margin: 0 auto;
+  display: block;
 }
 
-td{
-    white-space: normal;      
-    word-wrap: break-word;
+table p {
+  color: #111 !important;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem) !important;
+  line-height: 1.5;
+  margin: 8px 0;
 }
 
-table tr:nth-child(2) td {
-  font-size: 2em;   
-  font-weight: bold; 
+table ul {
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem) !important;
+  margin: 8px 0 0 18px;
+  color: #111 !important ;
 }
 
-table tr:nth-child(3) td p{
-    color: black;
-    font-size: 30px;
-
+/* --- CARROUSEL --- */
+.carousel-container {
+    background-color: rgba(255, 228, 196, 0.2);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 40px;
 }
-table tr:nth-child(3) td ul{
-    font-size: 30px;
+
+#carousel-img {
+    display: block;
+    margin: 0 auto;
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.3s ease;
 }
 
+#prevBtn, #nextBtn { transition: all 0.2s ease; }
+#prevBtn:hover, #nextBtn:hover {
+    background-color: #f0d4a4 !important;
+    transform: scale(1.1);
+}
 
+/* --- ONGLETS (TABS) --- */
+.tab {
+  overflow: hidden;
+  border: 1px solid #000000;
+  background-color: rgb(255, 195, 121);
+  margin: 20px auto 0;
+  max-width: 800px;
+  border-radius: 10px 10px 0 0; 
+}
 
+.tab button {
+  background-color: inherit;
+  float: left;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  font-size: 17px;
+  color: black;
+  width: 33.33%;
+}
 
+.tab button:hover { background-color: #ddd; }
+.tab button.active { background-color: bisque; font-weight: bold; }
 
+.tabcontent {
+  display: none;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-top: none;
+  background-color: bisque;
+  color: black;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  border-radius: 0 0 10px 10px;
+}
 
+.tabcontent img { display: block; margin: 10px auto; }
+.tabcontent h3, .tabcontent p, .tabcontent ul {
+    color: black !important;
+    text-align: center;
+    font-size: 1.2rem;
+}
 
+/* --- FILTRAGE --- */
+.filter-container {
+    text-align: center;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    max-width: 600px;
+}
 
+.filter-container label {
+    color: bisque;
+    font-family: "Lora", serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-right: 10px;
+}
 
+#filterEpisodes {
+    padding: 8px 15px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 2px solid bisque;
+    background-color: #fff;
+    cursor: pointer;
+}
 
+#listeEpisodes {
+    list-style-type: none;
+    padding: 0;
+    margin: 0 auto 50px;
+    max-width: 800px;
+}
+
+.episode {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin: 10px 0;
+    padding: 15px;
+    color: white;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    transition: transform 0.2s ease, background 0.2s;
+    border-left: 6px solid bisque;
+}
+
+.episode:hover {
+    transform: scale(1.02);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* --- MEDIA QUERIES --- */
+@media (max-width: 700px) {
+
+  table { width: 95vw; }
+  td, th { padding: 10px; }
+  table img { max-width: 180px; }
+  
+  .footer-arrows {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-arrows .arrow {
+    width: 100%;
+    text-align: center;
+  }
+  }
